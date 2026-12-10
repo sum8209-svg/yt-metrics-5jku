@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1117">
+<title>스튜디오 채널 CTR · 시청 지속 리포트</title>
+<style>
+:root{
+  --bg:#0f1117;--panel:#181b23;--panel2:#1c202a;--line:#2a3040;--head:#232836;
+  --text:#e8ebf2;--sub:#96a0b4;--dim:#69708a;--accent:#5dadff;
+  --green:#2ecc71;--yellow:#f1c40f;--red:#f05446;--neutral:#c8cdd7;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR","Hiragino Sans","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:1360px;margin:0 auto;padding:18px 18px 40px}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* 헤더 */
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
+.stamp{color:var(--accent);font-weight:700;font-size:14px;margin-top:4px}
+.datepick{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:13px}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:linear-gradient(160deg,#1d2230,#161922);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;min-width:0}
+.kpi .k{color:var(--sub);font-size:12.5px;font-weight:600}
+.kpi .v{font-size:24px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:var(--sub);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.red .v{color:var(--red)}
+.kpi.green .v{color:var(--green)}
+
+/* 컨트롤 */
+.bar{position:sticky;top:0;z-index:5;background:rgba(15,17,23,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:10px 0;margin:0 0 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+.tabs{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{border:0;background:transparent;color:var(--sub);font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--head);color:var(--text)}
+.tabs .cnt{color:var(--dim);font-weight:600;margin-left:4px;font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--sub);font:inherit;font-size:13px;font-weight:600;
+  padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip.on{border-color:var(--accent);color:var(--accent);background:rgba(93,173,255,.08)}
+.viewtog{margin-left:auto}
+.lbl{color:var(--dim);font-size:12px;font-weight:600;margin-right:2px}
+
+/* 표 */
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;max-height:76vh}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1120px}
+thead th{position:sticky;top:0;z-index:2;background:var(--head);color:var(--text);font-size:13px;font-weight:700;text-align:left;
+  padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+thead th:first-child{left:0;z-index:3}
+thead th .ar{color:var(--accent);margin-left:4px;font-size:11px}
+tbody td{padding:10px 12px;border-bottom:1px solid #222736;vertical-align:middle;white-space:nowrap}
+tbody tr:nth-child(odd) td{background:#1c202a}
+tbody tr:nth-child(even) td{background:#171a22}
+tbody tr:hover td{background:#232838}
+td:first-child{position:sticky;left:0;z-index:1}
+.cname{font-weight:800;font-size:15px}
+.csub{color:var(--sub);font-size:12px;margin-top:2px}
+.val{font-weight:800;font-size:15.5px}
+.na{color:var(--dim)!important;font-weight:700}
+.sig{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.sig.green{background:var(--green)}.sig.yellow{background:var(--yellow)}.sig.red{background:var(--red)}
+.c-green{color:var(--green)}.c-yellow{color:var(--yellow)}.c-red{color:var(--red)}.c-neutral{color:var(--neutral)}
+.mbar{height:4px;background:#2a3040;border-radius:3px;margin-top:6px;overflow:hidden;width:96px}
+.mbar i{display:block;height:100%;border-radius:3px;background:var(--neutral)}
+.mbar i.green{background:var(--green)}.mbar i.yellow{background:var(--yellow)}.mbar i.red{background:var(--red)}
+.diag{font-size:13px;color:var(--text);white-space:normal;min-width:180px}
+.diag span{display:inline-block;margin:1px 4px 1px 0;padding:2px 8px;border-radius:7px;background:#262c3b}
+.diag span.bad{background:rgba(240,84,70,.14);color:#ff9a8f}
+.diag span.good{background:rgba(46,204,113,.12);color:#7fe3a8}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:#262c3b;color:var(--sub);margin-left:6px;vertical-align:2px}
+.badge.long{color:#9ecbff}.badge.short{color:#ffc58a}.badge.extra{color:var(--dim)}
+.badge.swap{background:rgba(241,196,15,.16);color:#ffd84d;border:1px solid rgba(241,196,15,.35)}
+.wall{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:#262c3b;color:var(--text)}
+.wall.red{background:rgba(240,84,70,.16);color:#ff9a8f}
+.wall.yellow{background:rgba(241,196,15,.14);color:#ffd84d}
+.wall.green{background:rgba(46,204,113,.13);color:#7fe3a8}
+.wall.na{color:var(--dim)}
+.wallsub{color:var(--sub);font-size:11.5px;margin-top:3px;white-space:normal;max-width:210px}
+.swapban{background:linear-gradient(135deg,rgba(241,196,15,.12),rgba(240,84,70,.08));border:1px solid rgba(241,196,15,.35);border-radius:var(--radius);padding:11px 14px;margin-bottom:14px;font-size:13.5px}
+.swapban b{color:#ffd84d}
+.swapban .switems{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.swapban .swtag{display:inline-block;padding:3px 9px;border-radius:8px;background:rgba(15,17,23,.55);border:1px solid rgba(241,196,15,.3);font-size:12.5px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+
+/* 카드 */
+.cards{display:none;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card .lights{display:flex;gap:4px;flex-shrink:0;padding-top:4px}
+.card .lights .sig{margin:0}
+.card .meta{color:var(--sub);font-size:12.5px;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+.m .k{color:var(--sub);font-size:12px;font-weight:600}
+.m .v{font-size:17px;font-weight:800;margin-top:1px}
+.m .mbar{width:100%}
+.card .diag{margin-top:10px}
+
+/* 영상 */
+h2{font-size:18px;margin:26px 0 4px;font-weight:800}
+.h2sub{color:var(--sub);font-size:12.5px;margin-bottom:10px}
+.vcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vcol h3{font-size:15px;margin:0 0 8px;font-weight:800}
+.vcol h3.top{color:var(--green)}.vcol h3.warn{color:var(--yellow)}
+.vcard{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;transition:border-color .15s}
+a.vcard:hover{border-color:var(--accent)}
+.vcard .t{font-weight:700;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard .c{color:var(--sub);font-size:12.5px;margin-top:3px}
+.vstats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:7px;font-size:13px}
+.vstats b{font-weight:800}
+.vstats .k{color:var(--sub);margin-right:4px}
+.go{color:var(--accent);font-size:12px;font-weight:700;float:right;margin-left:8px}
+
+footer{margin-top:26px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+footer p{margin:5px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.empty{color:var(--sub);padding:18px;text-align:center}
+
+/* 반응형 */
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:768px){
+  .wrap{padding:12px 12px 36px}
+  h1{font-size:18px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:10px 11px}
+  .kpi .v{font-size:19px}
+  .kpi:last-child:nth-child(odd){grid-column:1 / -1}
+  body:not(.force-table) .tablewrap{display:none}
+  body:not(.force-table) .cards{display:grid}
+  .vcols{grid-template-columns:1fr}
+  .tabs{display:flex;width:100%}
+  .tabs button{flex:1 1 0;min-width:0;padding:8px 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs .cnt{margin-left:2px}
+  .kpi .s{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .row{min-width:0}
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%}
+  .chips::-webkit-scrollbar{display:none}
+  .viewtog{margin-left:0}
+}
+@media (min-width:769px){
+  body.force-cards .tablewrap{display:none}
+  body.force-cards .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>스튜디오 채널 CTR · 시청 지속 리포트</h1>
+      <div class="stamp num" id="stamp">불러오는 중…</div>
+    </div>
+    <label class="datepick">날짜 <select id="datesel" aria-label="리포트 날짜"></select></label>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+  <div id="swapban"></div>
+
+  <div class="bar">
+    <div class="row">
+      <div class="tabs" id="tabs" role="tablist">
+        <button data-tab="core" class="on">핵심 운영 채널<span class="cnt" id="cnt-core"></span></button>
+        <button data-tab="all">전체 채널<span class="cnt" id="cnt-all"></span></button>
+        <button data-tab="bad">🔴 개선 필요<span class="cnt" id="cnt-bad"></span></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">정렬</span>
+      <div class="chips" id="chips">
+        <button class="chip on" data-sort="views7">7일 조회수순</button>
+        <button class="chip" data-sort="ctr">CTR 높은순</button>
+        <button class="chip" data-sort="avp">평균시청률순</button>
+        <button class="chip" data-sort="r30">30초 유지율순</button>
+        <button class="chip" data-sort="subs_delta7">구독자 증감순</button>
+      </div>
+      <button class="chip viewtog" id="viewtog">표 보기</button>
+    </div>
+  </div>
+
+  <div class="tablewrap" id="tablewrap">
+    <table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="cards" id="cards"></div>
+
+  <h2 id="vtitle">최근 7일 공개 영상</h2>
+  <div class="h2sub">TOP = 조회 상위 · 주의 = 30초 유지율(없으면 평균시청률) 하위 · 영상을 누르면 유튜브로 이동</div>
+  <div class="vcols">
+    <div class="vcol"><h3 class="top">🏆 TOP (조회 상위)</h3><div id="vtop"></div></div>
+    <div class="vcol"><h3 class="warn">⚠️ 주의 (30초 유지율·CTR 하위)</h3><div id="vwarn"></div></div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script id="seed" type="application/json">{"date":"2026-12-10","generated":"2026-12-10 08:09:12","video_window":7,"thresholds":{"ctr":[6.0,3.5],"avp_long":[40.0,25.0],"r30":[60.0,45.0]},"channels":[{"name":"내집경제TV","core":true,"yt_title":"내집경제TV","fmt":"long","fmt_share":58,"subs":3400,"subs_delta7":-1,"views7":5151,"views28":91620,"impressions":250000,"impressions_text":"25.0만","ctr":8.0,"ctr_ok":true,"avd":413.0,"avp":31.66,"r10":91.5,"r30":66.3,"r_n":2,"view_wall":{"level":"green","label":"벽 돌파/정상","detail":"확장 궤도","also":[],"basis":"studio"},"diag":["양호→같은 틀 확장"]},{"name":"야구X파일","core":true,"yt_title":"야구X파일","fmt":"long","fmt_share":75,"subs":71,"subs_delta7":2,"views7":3875,"views28":52525,"impressions":261000,"impressions_text":"26.1만","ctr":3.8,"ctr_ok":true,"avd":168.0,"avp":32.35,"r10":90.4,"r30":57.5,"r_n":4,"view_wall":{"level":"yellow","label":"CTR 벽(<4%)","detail":"클릭률 벽 · 썸네일/제목 돌파 필요","also":[],"basis":"studio"},"diag":["보통→A/B 시험"]},{"name":"잠들며 듣는 실록","core":true,"yt_title":"잠들며 듣는 실록","fmt":"long","fmt_share":100,"subs":0,"subs_delta7":0,"views7":317,"views28":692,"impressions":8800,"impressions_text":"8.8천","ctr":2.7,"ctr_ok":true,"avd":346.0,"avp":24.88,"r10":95.4,"r30":64.0,"r_n":2,"view_wall":{"level":"yellow","label":"초기 벽(<2천)","detail":"노출 확장 전 · CTR·초반10초 집중","also":["CTR 벽(<4%)"],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목","중반 이탈→전개 압축"]},{"name":"바디캠, 그 후","core":true,"yt_title":"바디캠, 그 후","fmt":"long","fmt_share":100,"subs":6,"subs_delta7":2,"views7":2470,"views28":8515,"impressions":35000,"impressions_text":"3.5만","ctr":6.2,"ctr_ok":true,"avd":142.0,"avp":26.59,"r10":90.3,"r30":60.8,"r_n":4,"view_wall":{"level":"green","label":"벽 돌파/정상","detail":"확장 궤도","also":[],"basis":"studio"},"diag":["양호→같은 틀 확장"]},{"name":"남녀속사정","core":true,"yt_title":"남녀속사정","fmt":"short","fmt_share":93,"subs":309,"subs_delta7":0,"views7":483,"views28":3609,"impressions":4200,"impressions_text":"4.2천","ctr":1.7,"ctr_ok":true,"avd":31.0,"avp":84.97,"r10":88.8,"r30":null,"r_n":4,"view_wall":{"level":"yellow","label":"CTR 벽(<4%)","detail":"클릭률 벽 · 썸네일/제목 돌파 필요","also":[],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목"]},{"name":"ふみのあと","core":true,"yt_title":"ふみのあと","fmt":"long","fmt_share":100,"subs":6,"subs_delta7":4,"views7":1068,"views28":1496,"impressions":7200,"impressions_text":"7.2천","ctr":4.8,"ctr_ok":true,"avd":1102.0,"avp":43.87,"r10":96.8,"r30":90.5,"r_n":3,"view_wall":{"level":"yellow","label":"초기 벽(<2천)","detail":"노출 확장 전 · CTR·초반10초 집중","also":[],"basis":"studio"},"diag":["보통→A/B 시험"]},{"name":"찡시네마","core":true,"yt_title":"찡시네마","fmt":"short","fmt_share":100,"subs":163,"subs_delta7":62,"views7":2663,"views28":7889,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":92.0,"avp":93.87,"r10":123.0,"r30":103.2,"r_n":2,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"어떡해 어떡해","core":true,"yt_title":"어떡해 어떡해","fmt":"short","fmt_share":100,"subs":47,"subs_delta7":1,"views7":1545,"views28":32629,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":15.0,"avp":75.35,"r10":73.2,"r30":27.7,"r_n":1,"view_wall":{"level":"red","label":"30초 이탈벽","detail":"초반 30초 급락 · 첫컷 펀치/2~4초 컷전환","also":[],"basis":"fallback"},"diag":["30초 이탈→도입 훅"]},{"name":"비하인드스타","core":true,"yt_title":"비하인드스타","fmt":"long","fmt_share":100,"subs":0,"subs_delta7":0,"views7":2,"views28":2,"impressions":45,"impressions_text":"45","ctr":0.0,"ctr_ok":true,"avd":null,"avp":null,"r10":null,"r30":null,"r_n":0,"view_wall":{"level":"red","label":"노출 벽(두자릿수)","detail":"노출 극저·알고리즘 미탐색 → 제목/첫훅/소재 재점검","also":[],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목"]},{"name":"1초해부실","core":true,"yt_title":"1초해부실","fmt":"short","fmt_share":100,"subs":9,"subs_delta7":7,"views7":2457,"views28":5698,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":35.0,"avp":63.27,"r10":94.4,"r30":53.8,"r_n":4,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"그린멜로디","core":true,"yt_title":"그린멜로디","fmt":"long","fmt_share":null,"subs":3,"subs_delta7":0,"views7":0,"views28":0,"impressions":9,"impressions_text":"9","ctr":0.0,"ctr_ok":true,"avd":null,"avp":null,"r10":100.0,"r30":73.5,"r_n":1,"view_wall":{"level":"red","label":"노출 벽(두자릿수)","detail":"노출 극저·알고리즘 미탐색 → 제목/첫훅/소재 재점검","also":[],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목"]},{"name":"Roadside Verdict","core":true,"yt_title":"Prehistoric Today","fmt":"long","fmt_share":100,"subs":0,"subs_delta7":0,"views7":1937,"views28":2205,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":196.0,"avp":18.06,"r10":98.4,"r30":71.7,"r_n":4,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["중반 이탈→전개 압축"]},{"name":"웃긴버거","core":true,"yt_title":"붐붐랩","fmt":"short","fmt_share":100,"subs":47,"subs_delta7":7,"views7":8937,"views28":31628,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":24.0,"avp":58.62,"r10":62.0,"r30":30.1,"r_n":3,"view_wall":{"level":"red","label":"30초 이탈벽","detail":"초반 30초 급락 · 첫컷 펀치/2~4초 컷전환","also":[],"basis":"fallback"},"diag":["30초 이탈→도입 훅"]},{"name":"꿀템탐정","core":true,"yt_title":"꿀템탐정","fmt":"short","fmt_share":100,"subs":17,"subs_delta7":2,"views7":2523,"views28":42043,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":15.0,"avp":121.26,"r10":73.5,"r30":null,"r_n":1,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"Abgrund & All","core":false,"yt_title":"Abgrund & All","fmt":"long","fmt_share":100,"subs":0,"subs_delta7":0,"views7":14,"views28":80,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":243.0,"avp":38.63,"r10":108.9,"r30":88.4,"r_n":1,"view_wall":{"level":"red","label":"조회 벽(<200)","detail":"28일 조회 극저 · 노출 미수집 → 제목/첫훅/소재 재점검","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"Money Was Weird","core":false,"yt_title":"Roadside Verdict","fmt":"long","fmt_share":100,"subs":1,"subs_delta7":0,"views7":0,"views28":56,"impressions":1700,"impressions_text":"1.7천","ctr":0.9,"ctr_ok":true,"avd":132.0,"avp":20.35,"r10":86.6,"r30":50.0,"r_n":3,"view_wall":{"level":"red","label":"노출 벽(두자릿수)","detail":"노출 극저·알고리즘 미탐색 → 제목/첫훅/소재 재점검","also":[],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목","중반 이탈→전개 압축"]},{"name":"Cutaway Atlas","core":false,"yt_title":"Cutaway Atlas","fmt":"long","fmt_share":100,"subs":4,"subs_delta7":3,"views7":970,"views28":2651,"impressions":15000,"impressions_text":"1.5만","ctr":3.1,"ctr_ok":true,"avd":194.0,"avp":31.92,"r10":92.5,"r30":58.8,"r_n":4,"view_wall":{"level":"yellow","label":"CTR 벽(<4%)","detail":"클릭률 벽 · 썸네일/제목 돌파 필요","also":[],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목"]},{"name":"Cold Current","core":false,"yt_title":"Cold Current","fmt":"long","fmt_share":100,"subs":1,"subs_delta7":1,"views7":79,"views28":260,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":723.0,"avp":41.31,"r10":95.0,"r30":83.7,"r_n":4,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"Margin Anatomy","core":false,"yt_title":"Margin Anatomy","fmt":"long","fmt_share":100,"subs":1,"subs_delta7":1,"views7":37,"views28":323,"impressions":6300,"impressions_text":"6.3천","ctr":1.8,"ctr_ok":true,"avd":271.0,"avp":27.22,"r10":97.2,"r30":71.7,"r_n":4,"view_wall":{"level":"yellow","label":"초기 벽(<2천)","detail":"노출 확장 전 · CTR·초반10초 집중","also":["CTR 벽(<4%)"],"basis":"studio"},"diag":["CTR 낮음→썸네일·제목"]},{"name":"혈세레이더","core":false,"yt_title":"혈세레이더","fmt":"long","fmt_share":100,"subs":1,"subs_delta7":0,"views7":1,"views28":274,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":89.0,"avp":24.11,"r10":83.0,"r30":44.7,"r_n":4,"view_wall":{"level":"red","label":"30초 이탈벽","detail":"초반 30초 급락 · 첫컷 펀치/2~4초 컷전환","also":[],"basis":"fallback"},"diag":["30초 이탈→도입 훅","중반 이탈→전개 압축"]},{"name":"국회박제","core":false,"yt_title":"국회박제","fmt":"short","fmt_share":100,"subs":672,"subs_delta7":1,"views7":1329,"views28":29184,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":59.0,"avp":74.96,"r10":80.5,"r30":50.1,"r_n":5,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"심야수칙록","core":false,"yt_title":"심야수칙록","fmt":"long","fmt_share":88,"subs":12,"subs_delta7":0,"views7":45,"views28":628,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":227.0,"avp":33.18,"r10":91.5,"r30":62.6,"r_n":4,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["보통→A/B 시험"]},{"name":"K-놀람","core":false,"yt_title":"K-놀람","fmt":"long","fmt_share":100,"subs":21,"subs_delta7":0,"views7":615,"views28":32647,"impressions":null,"impressions_text":null,"ctr":null,"ctr_ok":false,"avd":224.0,"avp":22.97,"r10":90.7,"r30":47.0,"r_n":4,"view_wall":{"level":"na","label":"노출 미수집","detail":"스튜디오 노출 카드 없음 · 조회·30초 기준 벽 없음","also":[],"basis":"fallback"},"diag":["중반 이탈→전개 압축"]}],"videos":[{"tag":"TOP","channel":"내집경제TV","id":"J8U8keQytPY","title":"\"30평은 최악입니다\" 50대가 은퇴 전 집 줄여 이사 갈 때 90%가 빠지는 치명적 함정","is_short":false,"duration":815,"age_days":3.0,"views":11515,"impressions_text":"2.2만","ctr":10.1,"avd":230.0,"avp":28.25,"r10":91.3,"r30":66.1,"thumb_swap_alert":false,"thumb_swap_reason":""},{"tag":"TOP","channel":"웃긴버거","id":"_J3C6zyDrzU","title":"역대급 바다사자 리액션 랭킹 TOP5","is_short":true,"duration":39,"age_days":1.0,"views":2465,"impressions_text":null,"ctr":null,"avd":null,"avp":null,"r10":null,"r30":null,"thumb_swap_alert":false,"thumb_swap_reason":""},{"tag":"TOP","channel":"웃긴버거","id":"aGUQKHztlxA","title":"역대급 동물원 리액션 랭킹 TOP5","is_short":true,"duration":45,"age_days":2.0,"views":2333,"impressions_text":null,"ctr":null,"avd":20.0,"avp":44.97,"r10":62.4,"r30":27.0,"thumb_swap_alert":false,"thumb_swap_reason":""},{"tag":"TOP","channel":"웃긴버거","id":"LnV7-q2qjuk","title":"역대급 강아지 리액션 랭킹 TOP5","is_short":true,"duration":41,"age_days":5.8,"views":2328,"impressions_text":null,"ctr":null,"avd":15.0,"avp":37.55,"r10":48.2,"r30":19.0,"thumb_swap_alert":false,"thumb_swap_reason":""},{"tag":"주의","channel":"잠들며 듣는 실록","id":"x3faFKFycU4","title":"[잠들며 듣는 실록] 조선 여자들은 왜 목이 꺾일 4kg 가발을 머리에 얹고 살았을까?","is_short":false,"duration":1231,"age_days":3.0,"views":331,"impressions_text":"1.1천","ctr":4.2,"avd":226.0,"avp":18.39,"r10":94.4,"r30":42.7,"thumb_swap_alert":false,"thumb_swap_reason":""},{"tag":"주의","channel":"야구X파일","id":"1CITJNFaKjs","title":"타율 2할 5푼인데 이틀 만에 67억 받은 최지훈, SSG가 계약금 38억부터 안긴 이유","is_short":false,"duration":528,"age_days":6.4,"views":58,"impressions_text":"2.2천","ctr":1.7,"avd":108.0,"avp":20.51,"r10":65.9,"r30":43.6,"thumb_swap_alert":true,"thumb_swap_reason":"24h+ CTR 1.7%<4% → 썸네일 B 1회 교체"},{"tag":"주의","channel":"국회박제","id":"FV9yNewjWGY","title":"\"초과세수는 정권의 쌈짓돈이 아닙니다\" 200조 기금에 박수영 vs 안도걸 본회의 정면충돌","is_short":true,"duration":95,"age_days":5.6,"views":1220,"impressions_text":null,"ctr":null,"avd":38.0,"avp":40.83,"r10":72.7,"r30":45.3,"thumb_swap_alert":false,"thumb_swap_reason":""},{"tag":"주의","channel":"바디캠, 그 후","id":"HCQtEBY0v_M","title":"차 뒷유리에 '팝니다' 전화번호를 적어놓고 트럭 부품 훔치다 보안 카메라에 찍힌 커플의 최후 (미국 바디캠)","is_short":false,"duration":583,"age_days":4.9,"views":903,"impressions_text":"3.6천","ctr":3.6,"avd":94.0,"avp":16.26,"r10":91.2,"r30":45.5,"thumb_swap_alert":true,"thumb_swap_reason":"24h+ CTR 3.6%<4% → 썸네일 B 1회 교체"}],"thumb_swap_targets":[{"kind":"video","channel":"야구X파일","id":"1CITJNFaKjs","title":"타율 2할 5푼인데 이틀 만에 67억 받은 최지훈, SSG가 계약금 38억부터 안긴 이유","ctr":1.7,"impressions_text":"2.2천","age_h":154.5,"reason":"24h+ CTR 1.7%<4% → 썸네일 B 1회 교체"},{"kind":"video","channel":"바디캠, 그 후","id":"HCQtEBY0v_M","title":"차 뒷유리에 '팝니다' 전화번호를 적어놓고 트럭 부품 훔치다 보안 카메라에 찍힌 커플의 최후 (미국 바디캠)","ctr":3.6,"impressions_text":"3.6천","age_h":118.9,"reason":"24h+ CTR 3.6%<4% → 썸네일 B 1회 교체"},{"kind":"channel","channel":"야구X파일","core":true,"ctr":3.8,"impressions_text":"26.1만","reason":"롱폼 채널 28일 CTR 3.8%<4% → 24h 지난 롱폼 썸네일 B 1회 교체"},{"kind":"channel","channel":"잠들며 듣는 실록","core":true,"ctr":2.7,"impressions_text":"8.8천","reason":"롱폼 채널 28일 CTR 2.7%<4% → 24h 지난 롱폼 썸네일 B 1회 교체"},{"kind":"channel","channel":"Money Was Weird","core":false,"ctr":0.9,"impressions_text":"1.7천","reason":"롱폼 채널 28일 CTR 0.9%<4% → 24h 지난 롱폼 썸네일 B 1회 교체"},{"kind":"channel","channel":"Cutaway Atlas","core":false,"ctr":3.1,"impressions_text":"1.5만","reason":"롱폼 채널 28일 CTR 3.1%<4% → 24h 지난 롱폼 썸네일 B 1회 교체"},{"kind":"channel","channel":"Margin Anatomy","core":false,"ctr":1.8,"impressions_text":"6.3천","reason":"롱폼 채널 28일 CTR 1.8%<4% → 24h 지난 롱폼 썸네일 B 1회 교체"}],"inactive":[],"notes":[]}</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var WD="일월화수목금토";
+var S={data:null,tab:"core",sort:"views7",dir:-1,dates:[]};
+var TH={ctr:[6,3.5],avp_long:[40,25],r30:[60,45]};
+var MIN_V28=100;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function isNum(v){return typeof v==="number"&&isFinite(v)}
+function fmtCount(n){if(!isNum(n))return"N/A";var a=Math.abs(n);
+  if(a>=1e8)return(n/1e8).toFixed(1)+"억";if(a>=1e4)return(n/1e4).toFixed(1)+"만";return Math.round(n).toLocaleString("ko-KR")}
+function fmtPct(v,nd){return isNum(v)?v.toFixed(nd==null?1:nd)+"%":"N/A"}
+function fmtMMSS(s){if(!isNum(s))return"N/A";s=Math.round(s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")}
+function fmtDelta(v){if(!isNum(v))return"N/A";return(v>0?"+":"")+v.toLocaleString("ko-KR")}
+function sigCtr(v){if(!isNum(v))return"na";return v>=TH.ctr[0]?"green":v>=TH.ctr[1]?"yellow":"red"}
+function sigAvp(v,fmt){if(!isNum(v))return"na";if(fmt!=="long")return"neutral";return v>=TH.avp_long[0]?"green":v>=TH.avp_long[1]?"yellow":"red"}
+function sigR30(v){if(!isNum(v))return"na";return v>=TH.r30[0]?"green":v>=TH.r30[1]?"yellow":"red"}
+function dot(s){return(s==="green"||s==="yellow"||s==="red")?'<i class="sig '+s+'"></i>':""}
+function bar(v,max,s){if(!isNum(v))return'<div class="mbar"></div>';var w=Math.max(2,Math.min(100,v/max*100));
+  return'<div class="mbar"><i class="'+(s||"")+'" style="width:'+w.toFixed(1)+'%"></i></div>'}
+function sigs(c){return[sigCtr(c.ctr),sigAvp(c.avp,c.fmt),sigR30(c.r30)]}
+function reds(c){return sigs(c).filter(function(s){return s==="red"}).length}
+function isBad(c){return reds(c)>0&&(c.views28||0)>=MIN_V28}
+function ko(d){var p=d.split("-");var dt=new Date(+p[0],+p[1]-1,+p[2]);return d+"("+WD[dt.getDay()]+")"}
+
+var COLS=[
+  {k:"name",t:"채널"},{k:"subs_delta7",t:"구독자(7일±)"},{k:"views7",t:"7일 조회수"},{k:"impressions",t:"노출수(28일)"},
+  {k:"ctr",t:"CTR(28일)"},{k:"avd",t:"평균시청시간"},{k:"avp",t:"평균시청률"},{k:"r10",t:"10초 유지율"},{k:"r30",t:"30초 유지율"},
+  {k:"view_wall",t:"조회수 벽 진단",ns:1},{k:"diag",t:"진단",ns:1}
+];
+
+function rows(){
+  var d=S.data;if(!d)return[];
+  var list=d.channels.filter(function(c){return S.tab==="all"?true:S.tab==="core"?c.core:isBad(c)});
+  var k=S.sort,dir=S.dir;
+  list.sort(function(a,b){
+    if(k==="name")return dir*String(a.name).localeCompare(String(b.name),"ko");
+    var x=a[k],y=b[k];var nx=!isNum(x),ny=!isNum(y);
+    if(nx&&ny)return(b.views7||0)-(a.views7||0);if(nx)return 1;if(ny)return-1;
+    return dir*(x-y)||((b.views7||0)-(a.views7||0));
+  });
+  return list;
+}
+
+function nameCell(c){
+  var b='<span class="badge '+(c.fmt==="long"?"long":"short")+'">'+(c.fmt==="long"?"롱폼":"쇼츠")+(isNum(c.fmt_share)?" "+c.fmt_share+"%":"")+'</span>';
+  if(!c.core)b+='<span class="badge extra">기타</span>';
+  var sub=[];if(c.yt_title&&c.yt_title!==c.name)sub.push(esc(c.yt_title));
+  if(isNum(c.subs))sub.push("구독자 "+c.subs.toLocaleString("ko-KR")+"명");
+  return'<div class="cname">'+esc(c.name)+b+'</div><div class="csub">'+sub.join(" · ")+'</div>';
+}
+function diagHtml(c){return(c.diag||[]).map(function(t){var cls=/낮음|이탈/.test(t)?"bad":/양호/.test(t)?"good":"";
+  return'<span class="'+cls+'">'+esc(t)+'</span>'}).join("")}
+function wallHtml(c,compact){
+  var w=c.view_wall;if(!w)return'<span class="wall na">N/A</span>';
+  var lv=w.level||"na";
+  var h='<span class="wall '+lv+'">'+dot(lv)+esc(w.label||"N/A")+'</span>';
+  if(!compact&&w.detail)h+='<div class="wallsub">'+esc(w.detail)+'</div>';
+  return h;
+}
+function ctrSub(c){return c.ctr_ok?"":'<div class="csub">스튜디오 카드 없음</div>'}
+
+function renderTable(list){
+  $("thead").innerHTML=COLS.map(function(col){
+    var ar=S.sort===col.k?'<span class="ar">'+(S.dir<0?"▼":"▲")+'</span>':"";
+    return'<th data-k="'+col.k+'"'+(col.ns?' data-ns="1"':"")+'>'+col.t+ar+'</th>'}).join("");
+  if(!list.length){$("tbody").innerHTML='<tr><td colspan="11" class="empty">해당 채널 없음</td></tr>';return}
+  $("tbody").innerHTML=list.map(function(c){
+    var sc=sigCtr(c.ctr),sa=sigAvp(c.avp,c.fmt),s3=sigR30(c.r30);
+    return"<tr>"+
+      "<td>"+nameCell(c)+"</td>"+
+      '<td class="num"><div class="val '+(isNum(c.subs_delta7)?(c.subs_delta7>0?"pos":c.subs_delta7<0?"neg":""):"na")+'">'+fmtDelta(c.subs_delta7)+'</div></td>'+
+      '<td class="num"><div class="val'+(isNum(c.views7)?"":" na")+'">'+fmtCount(c.views7)+'</div><div class="csub">28일 '+fmtCount(c.views28)+'</div></td>'+
+      '<td class="num"><div class="val'+(c.impressions_text?"":" na")+'">'+esc(c.impressions_text||"N/A")+'</div></td>'+
+      '<td class="num"><div class="val c-'+sc+(sc==="na"?" na":"")+'">'+dot(sc)+fmtPct(c.ctr)+'</div>'+bar(c.ctr,10,sc)+ctrSub(c)+'</td>'+
+      '<td class="num"><div class="val'+(isNum(c.avd)?"":" na")+'">'+fmtMMSS(c.avd)+'</div><div class="csub">'+(c.fmt==="long"?"롱폼 평균":"쇼츠 평균")+'</div></td>'+
+      '<td class="num"><div class="val c-'+sa+(sa==="na"?" na":"")+'">'+dot(sa)+fmtPct(c.avp)+'</div>'+bar(c.avp,100,sa==="neutral"?"":sa)+(c.fmt!=="long"&&isNum(c.avp)?'<div class="csub">쇼츠·기준 없음</div>':"")+'</td>'+
+      '<td class="num"><div class="val'+(isNum(c.r10)?"":" na")+'">'+fmtPct(c.r10,0)+'</div>'+bar(c.r10,100,"")+'</td>'+
+      '<td class="num"><div class="val c-'+s3+(s3==="na"?" na":"")+'">'+dot(s3)+fmtPct(c.r30,0)+'</div>'+bar(c.r30,100,s3)+'<div class="csub">'+(c.r_n?"최근 "+c.r_n+"편 가중":"집계 전")+'</div></td>'+
+      '<td>'+wallHtml(c,false)+'</td>'+
+      '<td><div class="diag">'+diagHtml(c)+'</div></td>'+
+    "</tr>";
+  }).join("");
+}
+
+function m(k,v,cls,barHtml){return'<div class="m"><div class="k">'+k+'</div><div class="v num '+(cls||"")+'">'+v+'</div>'+(barHtml||"")+'</div>'}
+function renderCards(list){
+  if(!list.length){$("cards").innerHTML='<div class="empty">해당 채널 없음</div>';return}
+  $("cards").innerHTML=list.map(function(c){
+    var sc=sigCtr(c.ctr),sa=sigAvp(c.avp,c.fmt),s3=sigR30(c.r30);
+    var lights=[sc,sa,s3].filter(function(s){return s==="green"||s==="yellow"||s==="red"}).map(function(s){return'<i class="sig '+s+'"></i>'}).join("");
+    var sd=c.subs_delta7;
+    return'<div class="card"><div class="top"><div>'+nameCell(c)+
+      '<div class="meta num">7일 '+fmtCount(c.views7)+'회 · 구독 <span class="'+(isNum(sd)?(sd>0?"pos":sd<0?"neg":""):"")+'">'+fmtDelta(sd)+'</span> · 노출 '+esc(c.impressions_text||"N/A")+'</div></div>'+
+      '<div class="lights">'+lights+'</div></div>'+
+      '<div class="grid2">'+
+        m("CTR(28일)",dot(sc)+fmtPct(c.ctr),sc==="na"?"na":"c-"+sc,bar(c.ctr,10,sc))+
+        m("평균시청시간",fmtMMSS(c.avd)+' <span class="csub">'+(c.fmt==="long"?"롱폼":"쇼츠")+'</span>',isNum(c.avd)?"":"na")+
+        m("평균시청률",dot(sa)+fmtPct(c.avp),sa==="na"?"na":"c-"+sa,bar(c.avp,100,sa==="neutral"?"":sa))+
+        m("10초 / 30초",fmtPct(c.r10,0)+' / <span class="'+(s3==="na"?"na":"c-"+s3)+'">'+fmtPct(c.r30,0)+'</span>',isNum(c.r10)?"":"na",bar(c.r30,100,s3))+
+      '</div><div style="margin-top:8px">'+wallHtml(c,true)+'</div><div class="diag">'+diagHtml(c)+'</div></div>';
+  }).join("");
+}
+
+function vlink(v){return v.is_short?"https://www.youtube.com/shorts/"+encodeURIComponent(v.id):"https://youtu.be/"+encodeURIComponent(v.id)}
+function vcard(v){
+  var s3=sigR30(v.r30),sc=sigCtr(v.ctr),sa=sigAvp(v.avp,v.is_short?"short":"long");
+  var r30t=isNum(v.r30)?fmtPct(v.r30,0):(isNum(v.duration)&&v.duration<30?"영상<30초":"N/A");
+  var inner='<span class="go">열기 ↗</span><div class="t">'+(v.thumb_swap_alert?'<span class="badge swap" style="margin:0 6px 0 0">🔄 썸네일 B 교체</span>':"")+(v.is_short?'<span class="badge short" style="margin:0 6px 0 0">쇼츠</span>':"")+esc(v.title)+'</div>'+
+    '<div class="c">'+esc(v.channel)+(isNum(v.age_days)?" · "+v.age_days.toFixed(1)+"일 전":"")+'</div>'+
+    '<div class="vstats num">'+
+      '<span><span class="k">조회</span><b>'+fmtCount(v.views)+'</b></span>'+
+      '<span><span class="k">CTR</span><b class="'+(sc==="na"?"na":"c-"+sc)+'">'+fmtPct(v.ctr)+'</b></span>'+
+      '<span><span class="k">노출</span><b'+(v.impressions_text?"":' class="na"')+'>'+esc(v.impressions_text||"N/A")+'</b></span>'+
+      '<span><span class="k">평균시청</span><b'+(isNum(v.avd)?"":' class="na"')+'>'+(isNum(v.avd)?fmtMMSS(v.avd):"집계 전")+'</b></span>'+
+      '<span><span class="k">시청률</span><b class="'+(sa==="na"?"na":"c-"+sa)+'">'+(isNum(v.avp)?fmtPct(v.avp):"집계 전")+'</b></span>'+
+      '<span><span class="k">10초/30초</span><b>'+fmtPct(v.r10,0)+'</b> / <b class="'+(s3==="na"?"na":"c-"+s3)+'">'+r30t+'</b></span>'+
+    '</div>';
+  return v.id?'<a class="vcard" href="'+esc(vlink(v))+'" target="_blank" rel="noopener noreferrer">'+inner+'</a>':'<div class="vcard">'+inner+'</div>';
+}
+function renderVideos(){
+  var d=S.data,vs=d.videos||[];
+  $("vtitle").textContent="최근 "+(d.video_window||7)+"일 공개 영상";
+  var top=vs.filter(function(v){return v.tag==="TOP"}),warn=vs.filter(function(v){return v.tag!=="TOP"});
+  $("vtop").innerHTML=top.length?top.map(vcard).join(""):'<div class="empty">대상 영상 없음</div>';
+  $("vwarn").innerHTML=warn.length?warn.map(vcard).join(""):'<div class="empty">대상 영상 없음</div>';
+}
+
+function kpi(k,v,s,cls){return'<div class="kpi '+(cls||"")+'"><div class="k">'+k+'</div><div class="v num">'+v+'</div><div class="s">'+s+'</div></div>'}
+function renderKpis(){
+  var ch=S.data.channels,core=ch.filter(function(c){return c.core});
+  function sum(list,k){return list.reduce(function(a,c){return a+(isNum(c[k])?c[k]:0)},0)}
+  var v7=sum(ch,"views7"),v7c=sum(core,"views7"),sd=sum(ch,"subs_delta7"),sdc=sum(core,"subs_delta7");
+  var ok=core.filter(function(c){return(c.views28||0)>=MIN_V28});
+  var bc=ok.filter(function(c){return isNum(c.ctr)}).sort(function(a,b){return b.ctr-a.ctr})[0];
+  var ba=ok.filter(function(c){return isNum(c.avp)&&c.fmt==="long"}).sort(function(a,b){return b.avp-a.avp})[0];
+  var bad=core.filter(isBad);
+  $("kpis").innerHTML=
+    kpi("7일 총 조회수",fmtCount(v7),"핵심 "+core.length+"채널 "+fmtCount(v7c)+" · 전체 "+ch.length+"채널")+
+    kpi("7일 구독자 순증",fmtDelta(sd),"핵심 "+fmtDelta(sdc),sd>0?"green":sd<0?"red":"")+
+    kpi("최고 CTR 채널",bc?esc(bc.name):"N/A",bc?"CTR "+fmtPct(bc.ctr)+" · 노출 "+esc(bc.impressions_text||"N/A"):"스튜디오 CTR 없음")+
+    kpi("최고 시청률 채널",ba?esc(ba.name):"N/A",ba?"평균시청률 "+fmtPct(ba.avp)+" · 롱폼 기준":"롱폼 데이터 없음")+
+    kpi("개선 시급 채널(핵심)",bad.length+"곳",(bad.length?bad.map(function(c){return esc(c.name)}).join(", "):"빨간 신호 없음")+" · 전체 "+ch.filter(isBad).length+"곳",bad.length?"red":"green");
+  $("cnt-core").textContent=core.length;$("cnt-all").textContent=ch.length;$("cnt-bad").textContent=ch.filter(isBad).length;
+  var sw=(S.data.thumb_swap_targets||[]).filter(function(x){return x.kind==="video"||x.core!==false});
+  var wb=core.filter(function(c){return c.view_wall&&(c.view_wall.level==="red"||c.view_wall.level==="yellow")});
+  if(sw.length||wb.length){
+    var h='<div class="swapban">';
+    if(sw.length){
+      h+='<div><b>🔄 24h+ CTR&lt;4% 썸네일 B 교체 대상</b></div><div class="switems">'+sw.map(function(x){
+        var lbl=(x.kind==="video"?"[영상] ":"[채널] ")+esc(x.channel)+" ("+fmtPct(x.ctr)+")";
+        return x.id?'<a class="swtag" href="https://youtu.be/'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">'+lbl+' ↗</a>':'<span class="swtag">'+lbl+'</span>';
+      }).join("")+'</div>';
+    }
+    if(wb.length){
+      h+='<div style="'+(sw.length?"margin-top:8px":"")+'"><b>🧱 조회수 벽 감지 (핵심 '+wb.length+'곳)</b>: '+wb.map(function(c){return esc(c.name)+'('+esc(c.view_wall.label)+')'}).join(" · ")+'</div>';
+    }
+    h+='</div>';
+    $("swapban").innerHTML=h;
+  }else{$("swapban").innerHTML="";}
+}
+
+function renderFoot(){
+  var d=S.data,t=TH;
+  var na=d.channels.filter(function(c){return c.core&&!c.ctr_ok}).map(function(c){return esc(c.name)});
+  $("foot").innerHTML=
+    '<div class="legend"><span>'+dot("green")+'초록</span><span>'+dot("yellow")+'노랑</span><span>'+dot("red")+'빨강</span><span class="na">회색 = N/A · 쇼츠 시청률(기준 없음)</span></div>'+
+    '<p>CTR ≥'+t.ctr[0]+'% / '+t.ctr[1]+'~'+t.ctr[0]+'% / &lt;'+t.ctr[1]+'% · 평균시청률(롱폼) ≥'+t.avp_long[0]+'% / '+t.avp_long[1]+'~'+t.avp_long[0]+'% / &lt;'+t.avp_long[1]+'% · 30초 유지율 ≥'+t.r30[0]+'% / '+t.r30[1]+'~'+t.r30[0]+'% / &lt;'+t.r30[1]+'%</p>'+
+    '<p>«개선 필요» = 빨간 신호 1개 이상 + 28일 조회 '+MIN_V28+'회 이상 채널 (표본 적은 채널 제외)</p>'+
+    '<p>조회·구독·평균시청: YouTube Analytics API (태평양 시간 · 최근 1~2일은 집계 중이라 낮게 나옴) · 노출수·CTR: 유튜브 스튜디오 «노출수가 시청 시간에 미치는 영향» 카드(지난 28일)</p>'+
+    '<p>10초/30초 유지율: 최근 공개 영상(조회 10+) 최대 5편 audienceWatchRatio 조회 가중평균 · 쇼츠는 다시 보기로 100% 넘을 수 있음 · 평균시청시간·시청률: 28일 · 조회 많은 형식 기준</p>'+
+    (na.length?'<p>CTR N/A(스튜디오 카드 없음·쇼츠 위주): '+na.join(", ")+'</p>':"")+
+    ((d.inactive||[]).length?'<p>미가동·28일 조회 0: '+d.inactive.map(esc).join(", ")+'</p>':"")+
+    ((d.notes||[]).length?'<p>참고: '+d.notes.map(esc).join(" | ")+'</p>':"")+
+    '<p class="na">생성 '+esc(d.generated)+'</p>';
+}
+
+function render(){
+  var d=S.data;if(!d)return;
+  if(d.thresholds){TH.ctr=d.thresholds.ctr||TH.ctr;TH.avp_long=d.thresholds.avp_long||TH.avp_long;TH.r30=d.thresholds.r30||TH.r30}
+  $("stamp").textContent=ko(d.date)+" "+String(d.generated||"").slice(11,16)+" 기준";
+  renderKpis();
+  var list=rows();renderTable(list);renderCards(list);renderVideos();renderFoot();
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.tab===S.tab)});
+  Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"),function(b){b.classList.toggle("on",b.dataset.sort===S.sort)});
+}
+
+function setSort(k){
+  if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=k==="name"?1:-1}
+  render();
+}
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.tab=b.dataset.tab;render()});
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;S.sort=b.dataset.sort;S.dir=-1;render()});
+$("thead").addEventListener("click",function(e){var th=e.target.closest("th");if(!th||th.dataset.ns)return;setSort(th.dataset.k)});
+function mobile(){return window.matchMedia("(max-width:768px)").matches}
+function syncTog(){var b=document.body,mob=mobile();
+  var showingTable=mob?b.classList.contains("force-table"):!b.classList.contains("force-cards");
+  $("viewtog").textContent=showingTable?"카드 보기":"표 보기"}
+$("viewtog").addEventListener("click",function(){var b=document.body;
+  if(mobile()){b.classList.toggle("force-table");b.classList.remove("force-cards")}
+  else{b.classList.toggle("force-cards");b.classList.remove("force-table")}
+  syncTog()});
+window.addEventListener("resize",syncTog);
+
+function getJSON(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function fillDates(cur){
+  var sel=$("datesel");var ds=S.dates.length?S.dates:[cur];
+  sel.innerHTML=ds.map(function(d){return'<option value="'+esc(d)+'"'+(d===cur?" selected":"")+'>'+esc(ko(d))+'</option>'}).join("");
+}
+$("datesel").addEventListener("change",function(){var d=this.value;
+  getJSON("data/"+encodeURIComponent(d)+".json").then(function(j){S.data=j;render()}).catch(function(){alert("이 날짜 데이터를 불러오지 못했습니다")})});
+
+var seed=null;try{seed=JSON.parse($("seed").textContent)}catch(e){}
+if(seed){S.data=seed;fillDates(seed.date);render()}
+getJSON("data/dates.json").then(function(ds){
+  S.dates=(ds&&ds.dates)||[];
+  return getJSON("data/latest.json").then(function(j){
+    if(!S.data||j.date>=S.data.date||j.generated>S.data.generated){S.data=j}
+    fillDates(S.data.date);render();
+  });
+}).catch(function(){if(!S.data)$("stamp").textContent="데이터를 불러오지 못했습니다";});
+syncTog();
+})();
+</script>
+</body>
+</html>
